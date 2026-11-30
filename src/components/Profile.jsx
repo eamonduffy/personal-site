@@ -1,49 +1,64 @@
-import Row from "react-bootstrap/Row";
-import { FaGithub, FaLinkedin, FaTwitter, FaYoutube } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaYoutube } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import { IoLogoGameControllerB } from "react-icons/io";
 import { Link } from "react-router-dom";
-import { Typography } from "@mui/material";
+
+const socials = [
+    {
+        href: "https://github.com/eamonduffy",
+        label: "GitHub",
+        Icon: FaGithub,
+        className: "social-git",
+    },
+    {
+        href: "https://www.linkedin.com/in/john-eamon-duffy/",
+        label: "LinkedIn",
+        Icon: FaLinkedin,
+        className: "social-link",
+    },
+    {
+        href: "https://twitter.com/eamonduffy0",
+        label: "X (Twitter)",
+        Icon: FaXTwitter,
+        className: "social-x",
+    },
+    {
+        href: "https://www.youtube.com/channel/UC5fnHBrZ5io6hJwa_UiIOLw",
+        label: "YouTube",
+        Icon: FaYoutube,
+        className: "social-you",
+    },
+];
 
 export const Profile = () => {
     return (
-        <>
-            {/* <img className="profile-pic" src={ProfilePic} alt="me" /> */}
-            <Typography className="my-name" variant="h3">
-                <Link to="/" className="my-name">
+        <header className="profile">
+            <h1 className="my-name">
+                <Link to="/" className="my-name-link">
                     John Eamon Duffy
                 </Link>
-            </Typography>
-            <Row>
-                <div style={{ marginLeft: "auto", marginRight: "auto" }}>
+            </h1>
+            <nav className="social-links" aria-label="Social profiles">
+                {socials.map(({ href, label, Icon, className }) => (
                     <a
-                        href="https://github.com/eamonduffy"
-                        className="profile-icon"
+                        key={href}
+                        href={href}
+                        aria-label={label}
+                        title={label}
+                        className={`social-icon ${className}`}
                     >
-                        <FaGithub className="icon-style-git" />
+                        <Icon aria-hidden="true" />
                     </a>
-                    <a
-                        href="https://www.linkedin.com/in/john-eamon-duffy/"
-                        className="profile-icon"
-                    >
-                        <FaLinkedin className="icon-style-link" />
-                    </a>
-                    <a
-                        href="https://twitter.com/eamonduffy0"
-                        className="profile-icon"
-                    >
-                        <FaTwitter className="icon-style-twitter" />
-                    </a>
-                    <a
-                        href="https://www.youtube.com/channel/UC5fnHBrZ5io6hJwa_UiIOLw"
-                        className="profile-icon"
-                    >
-                        <FaYoutube className="icon-style-you" />
-                    </a>
-                    <Link className="profile-icon" to="/games">
-                        <IoLogoGameControllerB className="icon-style-game" />
-                    </Link>
-                </div>
-            </Row>
-        </>
+                ))}
+                <Link
+                    to="/games"
+                    aria-label="Kangaroo game"
+                    title="Kangaroo game"
+                    className="social-icon social-game"
+                >
+                    <IoLogoGameControllerB aria-hidden="true" />
+                </Link>
+            </nav>
+        </header>
     );
 };

@@ -3,83 +3,80 @@ import { FaJava, FaReact, FaGuitar } from "react-icons/fa";
 import { SiUnrealengine, SiRiotgames } from "react-icons/si";
 import { GiMountainClimbing } from "react-icons/gi";
 
-export const Skills = () => {
-    const calculateYearsAgo = (year) => {
-        const currentYear = new Date().getFullYear();
-        const yearsAgo = currentYear - year;
-        return Math.floor(yearsAgo);
-    };
+// Skills with a `startYear` show years of experience, recalculated from the
+// current date every time the page loads. Skills with a `value` show it as-is.
+const skills = [
+    {
+        name: "Front-End Development",
+        Icon: FaReact,
+        startYear: 2017,
+        level: 100,
+    },
+    {
+        name: "Back-End Development",
+        Icon: FaJava,
+        startYear: 2018,
+        level: 80,
+    },
+    {
+        name: "League of Legends",
+        Icon: SiRiotgames,
+        value: "Diamond",
+        level: 60,
+    },
+    {
+        name: "Climbing",
+        Icon: GiMountainClimbing,
+        value: "V7 / 5.12a",
+        level: 45,
+    },
+    {
+        name: "Guitar",
+        Icon: FaGuitar,
+        startYear: 2018,
+        level: 35,
+    },
+    {
+        name: "Unreal Engine",
+        Icon: SiUnrealengine,
+        startYear: 2022,
+        level: 30,
+    },
+];
 
-    const frontEndYears = calculateYearsAgo(2017);
-    const backEndYears = calculateYearsAgo(2018);
-    const guitarYears = calculateYearsAgo(2018);
-    const unrealYears = calculateYearsAgo(2022);
+export const formatYears = (startYear, currentYear) => {
+    const years = Math.max(1, currentYear - startYear);
+    return `${years} ${years === 1 ? "year" : "years"}`;
+};
+
+export const Skills = () => {
+    const currentYear = new Date().getFullYear();
 
     return (
-        <div style={{ width: "100%" }}>
-            <h4 className="section-header">Skills</h4>
-            <ul>
-                <li className="skill">
-                    <span className="skill-name secondary-text">
-                        <FaReact /> Front-End Development
-                    </span>
-                    <div className="skill-bar">
-                        <div className="skill-per" style={{ maxWidth: "100%" }}>
-                            <p className="skill-exp">{frontEndYears} years</p>
+        <section>
+            <h2 className="section-header">Skills</h2>
+            <ul className="skills">
+                {skills.map(({ name, Icon, startYear, value, level }) => (
+                    <li className="skill" key={name}>
+                        <div className="skill-label">
+                            <span className="skill-name">
+                                <Icon aria-hidden="true" /> {name}
+                            </span>
+                            <span className="skill-value">
+                                {startYear
+                                    ? formatYears(startYear, currentYear)
+                                    : value}
+                            </span>
                         </div>
-                    </div>
-                </li>
-                <li className="skill">
-                    <span className="skill-name secondary-text">
-                        <FaJava /> Back-End Development
-                    </span>
-                    <div className="skill-bar">
-                        <div className="skill-per" style={{ maxWidth: "80%" }}>
-                            <p className="skill-exp">{backEndYears} years</p>
+                        <div className="skill-bar" aria-hidden="true">
+                            <div
+                                className="skill-per"
+                                style={{ width: `${level}%` }}
+                            />
                         </div>
-                    </div>
-                </li>
-                <li className="skill">
-                    <span className="skill-name secondary-text">
-                        <SiRiotgames /> League of Legends
-                    </span>
-                    <div className="skill-bar">
-                        <div className="skill-per" style={{ maxWidth: "60%" }}>
-                            <p className="skill-exp">Emerald</p>
-                        </div>
-                    </div>
-                </li>
-                <li className="skill">
-                    <span className="skill-name secondary-text">
-                        <GiMountainClimbing /> Climbing
-                    </span>
-                    <div className="skill-bar">
-                        <div className="skill-per" style={{ maxWidth: "45%" }}>
-                            <p className="skill-exp">V7 / 5.12a</p>
-                        </div>
-                    </div>
-                </li>
-                <li className="skill">
-                    <span className="skill-name secondary-text">
-                        <FaGuitar /> Guitar
-                    </span>
-                    <div className="skill-bar">
-                        <div className="skill-per" style={{ maxWidth: "35%" }}>
-                            <p className="skill-exp">{guitarYears} years</p>
-                        </div>
-                    </div>
-                </li>
-                <li className="skill">
-                    <span className="skill-name secondary-text">
-                        <SiUnrealengine /> Unreal Engine
-                    </span>
-                    <div className="skill-bar">
-                        <div className="skill-per" style={{ maxWidth: "30%" }}>
-                            <p className="skill-exp">{unrealYears} years</p>
-                        </div>
-                    </div>
-                </li>
+                    </li>
+                ))}
             </ul>
-        </div>
+        </section>
     );
 };
